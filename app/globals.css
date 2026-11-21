@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --color-accent: #38a3e2;
+  --color-accent-dark: #2b8dc9;
+  --color-ink: #16181a;
+  --color-body: #5c6470;
+  --color-line: #e6e9ec;
+  --color-placeholder: #e9edf0;
+
+  --radius-card: 10px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+}
