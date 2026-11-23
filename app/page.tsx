@@ -1,0 +1,202 @@
+import Header from "@/components/Header";
+import Photo from "@/components/Photo";
+
+/* ---------------------------------- datos --------------------------------- */
+
+const features = [
+  { label: "Próximo", text: "Ingresar a arquitectura en UBA." },
+  { label: "Me interesa", text: "Tecnología y diseño gráfico" },
+  { label: "Me gusta", text: "Explorar ideas, aprender y ejecutar" },
+];
+
+const projects = [
+  {
+    name: "LegalMind",
+    year: "2026",
+    tag: "Diseño UX/UI",
+    desc: "Asistente con IA para abogados penales federales, centraliza causas, tareas y documentación clave.",
+    img: "/images/pro-legalmind.png",
+    alt: "Vista del panel de LegalMind en una notebook",
+  },
+  {
+    name: "Geographie",
+    year: "2024",
+    tag: "Diseño UX/UI",
+    desc: "Minijuegos de geografía para poner a prueba tus conocimientos sobre países, banderas y capitales.",
+    img: "/images/pro-geographie.png",
+    alt: "Vista del juego Geographie en una notebook",
+  },
+  {
+    name: "Studium360",
+    year: "2025",
+    tag: "Frontend",
+    desc: "Plataforma de estudio con IA que ayuda a la organización, resumen contenidos y genera ejercicios de práctica.",
+    img: "/images/pro-studium360.png",
+    alt: "Vista de la plataforma Studium360 en una notebook",
+  },
+  {
+    name: "Lautaro Martínez",
+    year: "2024",
+    tag: "Diseño UX/UI",
+    desc: "Diseño de una página ficticia sobre la carrera y actualidad del seleccionado argentino Lautaro Martínez.",
+    img: "/images/pro-lautaro.png",
+    alt: "Vista de la página sobre Lautaro Martínez",
+  },
+];
+
+const contactLinks = [
+  { label: "Instagram", href: "https://instagram.com/", icon: "instagram" },
+  { label: "WhatsApp", href: "https://wa.me/", icon: "whatsapp" },
+  { label: "Correo electrónico", href: "mailto:kupermatias@gmail.com", icon: "mail" },
+] as const;
+
+/* --------------------------------- iconos --------------------------------- */
+
+function ArrowUpRight({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      <path d="M7 17 17 7M9 7h8v8" />
+    </svg>
+  );
+}
+
+function ContactIcon({ name, className = "" }: { name: string; className?: string }) {
+  const common = {
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: "1.8",
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    className,
+    "aria-hidden": true,
+  };
+  if (name === "instagram") {
+    return (
+      <svg {...common}>
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.2" cy="6.8" r="0.4" fill="currentColor" stroke="none" />
+      </svg>
+    );
+  }
+  if (name === "whatsapp") {
+    return (
+      <svg {...common}>
+        <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.2A8.5 8.5 0 1 1 21 11.5Z" />
+        <path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-1.8-1-.9.7a4 4 0 0 1-2-2l.7-.9-1-1.8L9 9.5Z" />
+      </svg>
+    );
+  }
+  return (
+    <svg {...common}>
+      <rect x="3" y="5" width="18" height="14" rx="3" />
+      <path d="m3.5 7 8.5 6 8.5-6" />
+    </svg>
+  );
+}
+
+/* --------------------------------- botones -------------------------------- */
+
+function Button({
+  href,
+  children,
+  small = false,
+  outline = false,
+}: {
+  href: string;
+  children: React.ReactNode;
+  small?: boolean;
+  outline?: boolean;
+}) {
+  const base = `inline-flex items-center gap-2 rounded-lg font-semibold transition-colors ${
+    small ? "px-3 py-1.5 text-[11.5px]" : "px-5 py-2.5 text-sm"
+  }`;
+  const style = outline
+    ? "border border-accent/60 bg-white text-accent hover:bg-accent hover:text-white"
+    : "bg-accent text-white hover:bg-accent-dark";
+  return (
+    <a href={href} className={`${base} ${style}`}>
+      {children} <span aria-hidden>→</span>
+    </a>
+  );
+}
+
+function SectionTitle({ children }: { children: React.ReactNode }) {
+  return (
+    <h2 className="text-4xl font-bold leading-[1.1] tracking-tight text-ink md:text-[44px]">
+      {children}
+    </h2>
+  );
+}
+
+/* ---------------------------------- página -------------------------------- */
+
+export default function Home() {
+  return (
+    <div className="flex flex-col">
+      <Header />
+
+      <main className="mx-auto w-full max-w-[1080px] px-6">
+        {/* ------------------------------- Inicio ------------------------------ */}
+        <section id="inicio" className="grid items-center gap-10 pt-6 pb-20 md:grid-cols-[1fr_1.1fr] md:gap-14">
+          <div>
+            <h1 className="text-[44px] font-extrabold uppercase leading-[1.05] tracking-tight text-ink md:text-[52px]">
+              Matias
+              <br />
+              Kuperman
+            </h1>
+            <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-body">
+              Un espacio personal donde comparto proyectos e intereses: Racing,
+              la tecnología, los viajes, la buena comida y los videojuegos.
+            </p>
+            <div className="mt-7">
+              <Button href="#proyectos">Ver proyectos</Button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-5 gap-3">
+            <Photo
+              src="/images/hero-1.jpg"
+              alt="Notebook con planos y café"
+              className="col-span-3 h-44 rounded-lg md:h-48"
+            />
+            <Photo
+              src="/images/hero-2.jpg"
+              alt="Ala de avión sobre montañas"
+              className="col-span-2 h-44 rounded-lg md:h-48"
+            />
+            <Photo
+              src="/images/hero-3.jpg"
+              alt="Bandera en la tribuna del estadio"
+              className="col-span-2 h-44 rounded-lg md:h-48"
+            />
+            <Photo
+              src="/images/hero-4.jpg"
+              alt="Dashboard del proyecto en una notebook"
+              className="col-span-3 h-44 rounded-lg md:h-48"
+            />
+          </div>
+        </section>
+
+      {/* -------------------------------- Volver ------------------------------- */}
+      <footer className="mx-auto w-full max-w-[1080px] px-6 pb-10">
+        <a
+          href="#inicio"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-ink transition-colors hover:text-accent"
+        >
+          <span aria-hidden>↑</span> Volver
+        </a>
+      </footer>
+    </div>
+  );
+}
