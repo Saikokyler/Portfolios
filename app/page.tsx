@@ -188,6 +188,55 @@ export default function Home() {
           </div>
         </section>
 
+        {/* ------------------------------ Sobre mi ----------------------------- */}
+        <section id="sobre-mi" className="scroll-mt-20 pb-4">
+          <div className="grid gap-10 md:grid-cols-2 md:gap-14">
+            <div className="flex flex-col gap-3">
+              <Photo
+                src="/images/sobre-1.jpg"
+                alt="Fachada de la Facultad de Arquitectura, Diseño y Urbanismo de la UBA"
+                className="h-48 rounded-lg md:h-52"
+              />
+              <div className="grid grid-cols-2 gap-3">
+                <Photo
+                  src="/images/sobre-2.jpg"
+                  alt="Planos y croquis de arquitectura"
+                  className="h-40 rounded-lg"
+                />
+                <Photo
+                  src="/images/sobre-3.jpg"
+                  alt="Notebook sobre un escritorio junto a una taza de café"
+                  className="h-40 rounded-lg"
+                />
+              </div>
+            </div>
+
+            <div className="md:pt-2">
+              <SectionTitle>
+                Estoy explorando
+                <br />
+                mi propio
+                <br />
+                camino.
+              </SectionTitle>
+              <p className="mt-6 max-w-md text-[15px] leading-relaxed text-body">
+                Estoy terminando el colegio y próximamente voy a estudiar
+                arquitectura en la UBA. También me interesa el diseño gráfico y
+                la tecnología.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-12 grid grid-cols-1 gap-6 border-t border-line pt-6 sm:grid-cols-3 sm:divide-x sm:divide-line">
+            {features.map((f, i) => (
+              <div key={f.label} className={i === 0 ? "sm:pr-6" : "sm:px-6"}>
+                <p className="text-sm font-bold text-ink">{f.label}</p>
+                <p className="mt-1 text-sm text-body">{f.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
       {/* -------------------------------- Volver ------------------------------- */}
       <footer className="mx-auto w-full max-w-[1080px] px-6 pb-10">
         <a
