@@ -237,6 +237,53 @@ export default function Home() {
           </div>
         </section>
 
+        {/* ------------------------------ Proyectos ---------------------------- */}
+        <section id="proyectos" className="scroll-mt-20 pt-16">
+          <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
+            <SectionTitle>Cosas que fui creando.</SectionTitle>
+            <p className="max-w-xs text-[13px] leading-relaxed text-body md:text-right">
+              Seleccioné algunos proyectos académicos que combinan diseño,
+              tecnología e intereses personales.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
+            {projects.map((p) => (
+              <article
+                key={p.name}
+                className="flex gap-4 rounded-card border border-line bg-white p-4 transition-shadow hover:shadow-md"
+              >
+                <Photo
+                  src={p.img}
+                  alt={p.alt}
+                  className="h-[150px] w-[42%] shrink-0 rounded-md"
+                />
+                <div className="flex min-w-0 flex-1 flex-col">
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="text-[17px] font-bold leading-tight text-ink">
+                      {p.name}
+                    </h3>
+                    <span className="text-[13px] font-bold text-accent">
+                      {p.year}
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-xs font-semibold text-accent">
+                    {p.tag}
+                  </p>
+                  <p className="mt-2 text-[12.5px] leading-relaxed text-body">
+                    {p.desc}
+                  </p>
+                  <div className="mt-auto pt-3">
+                    <Button href="#contacto" small outline>
+                      Ver proyectos
+                    </Button>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
       {/* -------------------------------- Volver ------------------------------- */}
       <footer className="mx-auto w-full max-w-[1080px] px-6 pb-10">
         <a
