@@ -284,6 +284,52 @@ export default function Home() {
           </div>
         </section>
 
+        {/* ------------------------------- Pasión ------------------------------ */}
+        <section id="pasion" className="scroll-mt-20 grid gap-10 pt-24 md:grid-cols-[1fr_1.05fr] md:gap-14">
+          <div className="order-2 md:order-1">
+            <SectionTitle>
+              Racing Club de
+              <br />
+              Avellaneda.
+            </SectionTitle>
+            <p className="mt-6 max-w-md text-[15px] leading-relaxed text-body">
+              El fútbol siempre fue parte de mi vida: amigos, recuerdos y
+              decisiones en Avellaneda. El jugador a quien más admiro es Lautaro,
+              una fuente permanente de inspiración, compartida con los que me
+              heredaron la pasión: mi papá y mi tío. Es tanto el fanatismo que
+              arme en el Excel, archivando cada partido visto en cancha.
+            </p>
+            <div className="mt-7">
+              <Button href="#contacto">Excel</Button>
+            </div>
+          </div>
+
+          <div className="order-1 md:order-2">
+            <div className="grid grid-cols-3 gap-3">
+              <Photo
+                src="/images/racing-1.jpg"
+                alt="Hincha de Racing en la tribuna"
+                className="h-40 rounded-lg"
+              />
+              <Photo
+                src="/images/racing-2.jpg"
+                alt="Hinchas celebrando en el estadio"
+                className="h-40 rounded-lg"
+              />
+              <Photo
+                src="/images/racing-3.jpg"
+                alt="Jugadores de la selección argentina"
+                className="h-40 rounded-lg"
+              />
+            </div>
+            <Photo
+              src="/images/racing-4.jpg"
+              alt="Bebé con la camiseta de Racing"
+              className="mt-3 h-64 w-full rounded-lg md:w-3/4"
+            />
+          </div>
+        </section>
+
       {/* -------------------------------- Volver ------------------------------- */}
       <footer className="mx-auto w-full max-w-[1080px] px-6 pb-10">
         <a
