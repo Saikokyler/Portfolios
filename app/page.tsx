@@ -375,6 +375,86 @@ export default function Home() {
           </div>
         </section>
 
+        {/* ---------------------------- Tiempo libre --------------------------- */}
+        <section id="tiempo-libre" className="scroll-mt-20 grid gap-10 pt-24 md:grid-cols-[1fr_1.05fr] md:gap-14">
+          <div className="md:pt-2">
+            <SectionTitle>
+              Siepre hay
+              <br />
+              lugar para
+              <br />
+              desconectar.
+            </SectionTitle>
+            <p className="mt-6 max-w-md text-[15px] leading-relaxed text-body">
+              Disfruto mucho de los videojuegos, desde juegos relacionados al
+              fútbol como FIFA o Rocket League, juegos de disparos como
+              Fortnite o CTA, hasta juegos como Minecraft.
+            </p>
+          </div>
+
+          <div>
+            <Photo
+              src="/images/games-1.jpg"
+              alt="Partida de FIFA 21 entre PSG y Dortmund"
+              className="h-72 w-full rounded-lg"
+            />
+            <div className="mt-3 grid grid-cols-4 gap-3">
+              <Photo
+                src="/images/games-2.jpg"
+                alt="Escena de un juego de mundo abierto"
+                className="h-24 rounded-lg"
+              />
+              <Photo
+                src="/images/games-3.jpg"
+                alt="Escena de un juego de carreras"
+                className="h-24 rounded-lg"
+              />
+              <Photo
+                src="/images/games-4.jpg"
+                alt="Escena de un juego de vuelo"
+                className="h-24 rounded-lg"
+              />
+              <Photo
+                src="/images/games-5.jpg"
+                alt="Paisaje de un juego de aventura"
+                className="h-24 rounded-lg"
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* ------------------------------ Contacto ----------------------------- */}
+        <section id="contacto" className="scroll-mt-20 grid gap-10 pt-24 pb-6 md:grid-cols-2 md:gap-14">
+          <div>
+            <SectionTitle>¿Hablamos?</SectionTitle>
+            <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-body">
+              Si tenés una idea o simplemente querés charlar, escribime.
+            </p>
+            <div className="mt-7">
+              <Button href="mailto:kupermatias@gmail.com">kupermatias@gmail.com</Button>
+            </div>
+          </div>
+
+          <div className="flex flex-col justify-center">
+            {contactLinks.map((c) => (
+              <a
+                key={c.label}
+                href={c.href}
+                target={c.href.startsWith("http") ? "_blank" : undefined}
+                rel={c.href.startsWith("http") ? "noreferrer" : undefined}
+                className="group flex items-center justify-between gap-4 border-b border-line py-4 transition-colors hover:text-accent"
+              >
+                <span className="flex items-center gap-3 text-[15px] font-semibold text-ink group-hover:text-accent">
+                  <ContactIcon name={c.icon} className="h-5 w-5 text-accent" />
+                  {c.label}
+                </span>
+                <ArrowUpRight className="h-4 w-4 text-ink transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
+              </a>
+            ))}
+          </div>
+        </section>
+      </main>
+
       {/* -------------------------------- Volver ------------------------------- */}
       <footer className="mx-auto w-full max-w-[1080px] px-6 pb-10">
         <a
