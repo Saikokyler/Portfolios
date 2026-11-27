@@ -341,7 +341,7 @@ export default function Home() {
             <div className="mt-3 grid grid-cols-3 gap-3 md:w-4/5">
               <Photo
                 src="/images/viaje-2.jpg"
-                alt="Calle europea con banderas"
+                alt="Torre de Galata en Estambul"
                 className="h-40 rounded-lg"
               />
               <Photo
@@ -398,26 +398,21 @@ export default function Home() {
               alt="Partida de FIFA 21 entre PSG y Dortmund"
               className="h-72 w-full rounded-lg"
             />
-            <div className="mt-3 grid grid-cols-4 gap-3">
+            <div className="mt-3 grid grid-cols-3 gap-3">
               <Photo
                 src="/images/games-2.jpg"
-                alt="Escena de un juego de mundo abierto"
-                className="h-24 rounded-lg"
+                alt="Bus de Fortnite sobrevolando el mapa"
+                className="h-28 rounded-lg"
               />
               <Photo
                 src="/images/games-3.jpg"
-                alt="Escena de un juego de carreras"
-                className="h-24 rounded-lg"
+                alt="Auto de Rocket League en el estadio"
+                className="h-28 rounded-lg"
               />
               <Photo
                 src="/images/games-4.jpg"
-                alt="Escena de un juego de vuelo"
-                className="h-24 rounded-lg"
-              />
-              <Photo
-                src="/images/games-5.jpg"
-                alt="Paisaje de un juego de aventura"
-                className="h-24 rounded-lg"
+                alt="Paisaje de Minecraft con montañas y lago"
+                className="h-28 rounded-lg"
               />
             </div>
           </div>
