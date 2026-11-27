@@ -330,6 +330,51 @@ export default function Home() {
           </div>
         </section>
 
+        {/* ------------------------------- Viajes ------------------------------ */}
+        <section id="viajes" className="scroll-mt-20 grid gap-10 pt-24 md:grid-cols-[1.05fr_1fr] md:gap-14">
+          <div>
+            <Photo
+              src="/images/viaje-1.jpg"
+              alt="Grupo de amigos en la nieve"
+              className="h-72 w-full rounded-lg md:w-4/5"
+            />
+            <div className="mt-3 grid grid-cols-3 gap-3 md:w-4/5">
+              <Photo
+                src="/images/viaje-2.jpg"
+                alt="Calle europea con banderas"
+                className="h-40 rounded-lg"
+              />
+              <Photo
+                src="/images/viaje-3.jpg"
+                alt="Coliseo de Roma"
+                className="h-40 rounded-lg"
+              />
+              <Photo
+                src="/images/viaje-4.jpg"
+                alt="Tranvía en la ciudad"
+                className="h-40 rounded-lg"
+              />
+            </div>
+          </div>
+
+          <div className="md:pt-2">
+            <SectionTitle>
+              Viajar también
+              <br />
+              es una forma
+              <br />
+              de mirar.
+            </SectionTitle>
+            <p className="mt-6 max-w-md text-[15px] leading-relaxed text-body">
+              Descubrir ciudades, culturas y gastronomías con emoción, siempre
+              con las ganas de divertirse y aprender.
+            </p>
+            <div className="mt-7">
+              <Button href="#contacto">Mapa</Button>
+            </div>
+          </div>
+        </section>
+
       {/* -------------------------------- Volver ------------------------------- */}
       <footer className="mx-auto w-full max-w-[1080px] px-6 pb-10">
         <a
