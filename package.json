@@ -1,35 +1,15 @@
 {
-  "name": "portfolio-kuper",
-  "version": "0.1.0",
+  "name": "portfolio-kuper-monorepo",
   "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
-  },
-  "dependencies": {
-    "next": "16.4.6",
-    "react": "19.3.0",
-    "react-dom": "19.3.0"
-  },
-  "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.4.6",
-    "tailwindcss": "^4",
-    "typescript": "^5"
-  },
-  "packageManager": "bun@1.3.14",
-  "ignoreScripts": [
-    "sharp",
-    "unrs-resolver"
+  "workspaces": [
+    "apps/*"
   ],
-  "trustedDependencies": [
-    "sharp",
-    "unrs-resolver"
-  ]
+  "scripts": {
+    "dev:kuper": "cd apps/portfolio-kuper && next dev",
+    "build:kuper": "cd apps/portfolio-kuper && next build",
+    "dev:portfolio-2": "cd apps/portfolio-2 && next dev",
+    "build:portfolio-2": "cd apps/portfolio-2 && next build",
+    "start:kuper": "cd apps/portfolio-kuper && next start",
+    "start:portfolio-2": "cd apps/portfolio-2 && next start"
+  }
 }

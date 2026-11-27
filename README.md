@@ -1,21 +1,26 @@
-# Portfolio — Matias Kuperman
+# Monorepo de portfolios
 
-Portfolio personal hecho con **Next.js (App Router) + React + TypeScript + Tailwind CSS**, ejecutado con **Bun**.
+Dos portfolios de Next.js en un mismo repo, deployados por separado en Vercel.
+
+| App | Carpeta | Estado |
+|---|---|---|
+| Portfolio Kuper | [`apps/portfolio-kuper`](apps/portfolio-kuper) | ✅ Terminado |
+| Portfolio 2 | [`apps/portfolio-2`](apps/portfolio-2) | 🚧 En construcción |
 
 ## Desarrollo
 
 ```bash
-bun install   # si npm instaló las dependencias, ya están listas
-bun run dev   # http://localhost:3000
+npm install          # una sola vez, instala todo
+
+bun run dev:kuper         # app 1 → http://localhost:3000
+bun run dev:portfolio-2   # app 2 → http://localhost:3000 (usar otro puerto si corres juntas)
 ```
 
-> Nota: en esta carpeta (dentro de OneDrive) la extracción de archivos de `bun install` falla silenciosamente. Si hace falta reinstalar, usar `npm install`; los scripts siguen corriendo con `bun run`.
+## Deploy en Vercel
 
-```bash
-bun run build # build de producción
-bun run start # servir el build
-```
+Importar el repo dos veces (dos proyectos) y en cada uno setear:
 
-## Imágenes
+- **Root Directory**: `apps/portfolio-kuper` / `apps/portfolio-2`
+- El resto queda por defecto (Vercel detecta Next.js solo)
 
-Las fotos ya están incluidas en `public/images/`. Si se reemplaza alguna, mantener el nombre del archivo y recargar la página (en producción hace falta `bun run build` de nuevo).
+Cada proyecto deploya a su propio dominio independientemente.
