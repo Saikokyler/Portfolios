@@ -1,15 +1,13 @@
 {
-  "name": "portfolio-kuper-monorepo",
+  "name": "portfolios-monorepo",
   "private": true,
-  "workspaces": [
-    "apps/*"
-  ],
+  "workspaces": ["apps/*"],
   "scripts": {
     "dev:kuper": "cd apps/portfolio-kuper && next dev",
     "build:kuper": "cd apps/portfolio-kuper && next build",
-    "dev:portfolio-2": "cd apps/portfolio-2 && next dev",
-    "build:portfolio-2": "cd apps/portfolio-2 && next build",
     "start:kuper": "cd apps/portfolio-kuper && next start",
-    "start:portfolio-2": "cd apps/portfolio-2 && next start"
+    "dev:tenenbaum": "cd apps/portfolio-tenenbaum && next dev",
+    "build:tenenbaum": "cd apps/portfolio-tenenbaum && next build",
+    "start:tenenbaum": "cd apps/portfolio-tenenbaum && next start"
   }
 }
