@@ -5,7 +5,7 @@ Dos portfolios de Next.js en un mismo repo, deployados por separado en Vercel.
 | App | Carpeta | Estado |
 |---|---|---|
 | Portfolio Kuper | [`apps/portfolio-kuper`](apps/portfolio-kuper) | ✅ Terminado |
-| Portfolio 2 | [`apps/portfolio-tenenbaum`](apps/portfolio-2) | 🚧 En construcción |
+| Portfolio Matias Tenenbaum | [`apps/portfolio-tenenbaum`](apps/portfolio-tenenbaum) | 🚧 En construcción |
 
 ## Desarrollo
 
