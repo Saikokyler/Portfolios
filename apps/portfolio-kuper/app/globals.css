@@ -11,6 +11,14 @@
   --color-placeholder: #e9edf0;
 
   --radius-card: 10px;
+
+  --animate-shimmer: shimmer 1.6s infinite;
+
+  @keyframes shimmer {
+    100% {
+      transform: translateX(100%);
+    }
+  }
 }
 
 html {
