@@ -1,0 +1,475 @@
+/* ==========================================================================
+   Tenenbaum · capa de movimiento
+   Microinteracciones, entradas y diseño de movimiento.
+   Se importa después de globals.css: solo suma comportamiento, no redefine
+   la estética base (tipografía, color, grillas).
+   ========================================================================== */
+
+:root {
+  --m-ease-out: cubic-bezier(.22, 1, .36, 1);
+  --m-ease-soft: cubic-bezier(.33, 1, .68, 1);
+  --m-ease-inout: cubic-bezier(.65, .05, .36, 1);
+  --m-d-sm: 260ms;
+  --m-d-md: 460ms;
+  --m-d-lg: 820ms;
+  --kick-track: .25em;
+}
+
+/* ---------- 01 · Keyframes ---------------------------------------------- */
+
+@keyframes m-fade-up {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes m-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes m-wipe-up {
+  from { clip-path: inset(-20% -8% 100% -8%); }
+  to   { clip-path: inset(-20% -8% -20% -8%); }
+}
+@keyframes m-curtain-up {
+  from { clip-path: inset(100% 0 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+@keyframes m-sweep {
+  from { transform: translate3d(-100%, 0, 0); }
+  to   { transform: translate3d(100%, 0, 0); }
+}
+@keyframes m-kenburns {
+  from { transform: scale(1.004) translate3d(0, 0, 0); }
+  to   { transform: scale(1.05) translate3d(0, -1%, 0); }
+}
+@keyframes m-glow {
+  from { opacity: .65; transform: translate3d(-1.5%, -1%, 0) scale(1); }
+  to   { opacity: 1; transform: translate3d(2%, 2.5%, 0) scale(1.12); }
+}
+
+/* ---------- 02 · Foco visible ------------------------------------------- */
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+/* ---------- 03 · Progreso de lectura ------------------------------------ */
+
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, #d25324, #e8825a 72%, #f1b590);
+  opacity: .9;
+  pointer-events: none;
+  z-index: 90;
+}
+
+/* ---------- 04 · Entrada del hero --------------------------------------- */
+
+.hero .eyebrow { animation: m-fade-up 720ms var(--m-ease-out) 80ms backwards; }
+.hero h1 { animation: m-wipe-up 980ms var(--m-ease-out) 150ms backwards; }
+.hero h1 em { display: inline-block; animation: m-fade-up 860ms var(--m-ease-out) 420ms backwards; }
+.hero-role { animation: m-fade-up 820ms var(--m-ease-out) 520ms backwards; }
+.hero-intro { animation: m-fade-up 820ms var(--m-ease-out) 600ms backwards; }
+.hero-actions { animation: m-fade-up 820ms var(--m-ease-out) 680ms backwards; }
+.hero-portrait { animation: m-curtain-up 1150ms var(--m-ease-out) 220ms backwards; }
+.hero-caption { animation: m-fade 900ms var(--m-ease-soft) 1000ms backwards; }
+.hero-photo {
+  transform-origin: center 38%;
+  animation: m-kenburns 28s ease-in-out 1500ms infinite alternate;
+}
+
+/* ---------- 05 · Intereses: entrada escalonada + barrido ---------------- */
+
+.interests { position: relative; overflow: hidden; }
+.interests span {
+  display: inline-block;
+  animation: m-fade-up 620ms var(--m-ease-out) backwards;
+  transition: color var(--m-d-sm) ease, transform var(--m-d-sm) var(--m-ease-out);
+}
+.interests span:nth-child(1) { animation-delay: 900ms; }
+.interests span:nth-child(2) { animation-delay: 950ms; }
+.interests span:nth-child(3) { animation-delay: 1000ms; }
+.interests span:nth-child(4) { animation-delay: 1050ms; }
+.interests span:nth-child(5) { animation-delay: 1100ms; }
+.interests span:nth-child(6) { animation-delay: 1150ms; }
+.interests::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(210, 83, 36, .6), transparent);
+  animation: m-sweep 1800ms var(--m-ease-inout) 880ms both;
+  pointer-events: none;
+}
+
+/* ---------- 06 · Reveals al hacer scroll -------------------------------- */
+/* El JS marca [data-reveal] y .is-inview. Al terminar la entrada el atributo
+   se retira, así los estilos de hover del resto del sitio siguen mandando. */
+
+html.motion :where([data-reveal]) {
+  --rv-y: 26px;
+  --rv-s: 1;
+  opacity: 0;
+  transform: translate3d(0, var(--rv-y), 0) scale(var(--rv-s));
+  transition:
+    opacity var(--m-d-lg) var(--m-ease-soft) var(--rv-delay, 0ms),
+    transform 900ms var(--m-ease-out) var(--rv-delay, 0ms);
+}
+html.motion :where([data-reveal].is-inview) {
+  --rv-y: 0px;
+  --rv-s: 1;
+  opacity: 1;
+}
+
+html.motion :where([data-reveal="kicker"]) {
+  letter-spacing: calc(var(--kick-track) * 1.55);
+  transition:
+    opacity var(--m-d-lg) var(--m-ease-soft) var(--rv-delay, 0ms),
+    transform 800ms var(--m-ease-out) var(--rv-delay, 0ms),
+    letter-spacing 1000ms var(--m-ease-out) var(--rv-delay, 0ms);
+}
+html.motion :where([data-reveal="kicker"].is-inview) {
+  letter-spacing: var(--kick-track);
+}
+
+/* Los títulos se revelan con mask-size, no con clip-path: clip-path también
+   recorta el rectángulo de intersección y el observer nunca dispararía. */
+html.motion :where([data-reveal="mask"]) {
+  opacity: 1;
+  transform: none;
+  -webkit-mask-image: linear-gradient(#000, #000);
+  mask-image: linear-gradient(#000, #000);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 0 100%;
+  mask-position: 0 100%;
+  -webkit-mask-size: 100% 0%;
+  mask-size: 100% 0%;
+  transition:
+    -webkit-mask-size 1050ms var(--m-ease-out) var(--rv-delay, 0ms),
+    mask-size 1050ms var(--m-ease-out) var(--rv-delay, 0ms);
+}
+html.motion :where([data-reveal="mask"].is-inview) {
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+
+html.motion :where([data-reveal="card"]) {
+  --rv-y: 34px;
+  --rv-s: .985;
+}
+
+html.motion :where([data-reveal="photo"]) {
+  --rv-y: 30px;
+}
+/* Fotos: cortina que sube. Cuando el contenedor observado es el propio
+   placeholder, la cortina va sobre la imagen para no anular la intersección. */
+html.motion :where([data-reveal="photo"] .photo-placeholder) {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1100ms var(--m-ease-out) calc(var(--rv-delay, 0ms) + 90ms);
+}
+html.motion :where([data-reveal="photo"].is-inview .photo-placeholder) {
+  clip-path: inset(0 0 0 0);
+}
+html.motion :where([data-reveal="photo"].photo-placeholder > img) {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1100ms var(--m-ease-out) calc(var(--rv-delay, 0ms) + 90ms);
+}
+html.motion :where([data-reveal="photo"].is-inview.photo-placeholder > img) {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Un desplazamiento casi imperceptible: da profundidad a foto y columnas. */
+.hero-portrait-wrap { transform: translate3d(0, var(--drift, 0px), 0); }
+.gallery-column { transform: translate3d(0, var(--drift, 0px), 0); }
+
+/* ---------- 07 · Navegación --------------------------------------------- */
+
+.topnav a {
+  position: relative;
+  transition: color var(--m-d-sm) ease, opacity var(--m-d-sm) ease;
+}
+.topnav a:not(.nav-contact)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  transition: transform var(--m-d-md) var(--m-ease-out);
+}
+.topnav a[data-active]:not(.nav-contact)::after {
+  transform: scaleX(1);
+  transform-origin: 0 50%;
+}
+.topnav a[data-active]:not(.nav-contact) { color: var(--accent); }
+.topnav .nav-contact {
+  transition: background-color var(--m-d-md) ease, color var(--m-d-md) ease,
+    transform var(--m-d-md) var(--m-ease-out), box-shadow var(--m-d-md) ease;
+}
+.monogram { transition: color var(--m-d-sm) ease, letter-spacing var(--m-d-md) var(--m-ease-out); }
+.monogram span { display: inline-block; transition: transform var(--m-d-md) var(--m-ease-out); }
+
+/* ---------- 08 · Botones ------------------------------------------------ */
+
+.button {
+  position: relative;
+  overflow: hidden;
+  transition: background-color var(--m-d-md) ease, color var(--m-d-md) ease,
+    border-color var(--m-d-md) ease, transform var(--m-d-md) var(--m-ease-out),
+    box-shadow var(--m-d-md) var(--m-ease-out);
+}
+.button span { display: inline-block; transition: transform var(--m-d-md) var(--m-ease-out); }
+.button-accent::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 250, 244, .3), transparent);
+  transform: skewX(-18deg);
+  transition: left 620ms var(--m-ease-out);
+  pointer-events: none;
+}
+
+/* ---------- 09 · Fotos: zoom lento y permanente ------------------------- */
+
+.photo-placeholder > img {
+  transition: transform 1100ms var(--m-ease-out), filter 700ms ease;
+}
+
+/* ---------- 10 · Sobre mí ----------------------------------------------- */
+
+.profile-row { position: relative; transition: background-color var(--m-d-md) ease; }
+.profile-row::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 50%;
+  width: 1px;
+  height: 22px;
+  margin-top: -11px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: 50% 50%;
+  transition: transform var(--m-d-md) var(--m-ease-out);
+}
+.profile-row dt { transition: color var(--m-d-md) ease; }
+.profile-row dd { transition: transform var(--m-d-md) var(--m-ease-out); }
+.intro-photos figcaption, .gallery-item figcaption { transition: color var(--m-d-md) ease; }
+.gallery-item figcaption span { transition: color var(--m-d-md) ease; }
+
+/* ---------- 11 · Proyectos ---------------------------------------------- */
+
+.project-card {
+  position: relative;
+  isolation: isolate;
+  transition: border-color var(--m-d-md) ease, transform 560ms var(--m-ease-out),
+    background-color var(--m-d-md) ease, box-shadow 560ms var(--m-ease-out);
+}
+.project-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 1px;
+  z-index: -1;
+  background: linear-gradient(180deg, var(--accent), rgba(210, 83, 36, .2));
+  transform: scaleY(0);
+  transform-origin: 0 0;
+  transition: transform 700ms var(--m-ease-out);
+}
+.project-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  background: radial-gradient(360px circle at var(--mx, 78%) var(--my, 12%),
+    rgba(210, 83, 36, .15), transparent 72%);
+  transition: opacity 500ms ease;
+  pointer-events: none;
+}
+.project-number { transition: transform 500ms var(--m-ease-out), color 400ms ease; }
+.project-card-top svg { transition: transform 700ms var(--m-ease-out); }
+.project-card:nth-child(2) .project-card-top svg path {
+  transform-box: view-box;
+  transform-origin: center;
+  transition: transform 1000ms var(--m-ease-out);
+}
+.project-quote { display: inline-block; transition: transform 600ms var(--m-ease-out); }
+.project-card h3 { transition: transform 500ms var(--m-ease-out); }
+.tag-list li {
+  transition: transform 460ms var(--m-ease-out), border-color 460ms ease,
+    color 360ms ease, background-color 460ms ease;
+}
+
+/* ---------- 12 · Música ------------------------------------------------- */
+
+.music { isolation: isolate; }
+.music::before {
+  content: "";
+  position: absolute;
+  inset: -30% -25%;
+  z-index: -1;
+  background:
+    radial-gradient(closest-side at 22% 32%, rgba(210, 83, 36, .2), transparent 70%),
+    radial-gradient(closest-side at 78% 74%, rgba(210, 83, 36, .12), transparent 72%);
+  animation: m-glow 26s var(--m-ease-inout) infinite alternate;
+  pointer-events: none;
+}
+.music-inner { position: relative; z-index: 1; }
+.music-place { position: relative; transition: background-color var(--m-d-md) ease; }
+.music-place::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 50%;
+  width: 1px;
+  height: 26px;
+  margin-top: -13px;
+  background: #d16842;
+  transform: scaleY(0);
+  transition: transform var(--m-d-md) var(--m-ease-out);
+}
+.music-place h3 { transition: transform var(--m-d-md) var(--m-ease-out), color var(--m-d-sm) ease; }
+.music-place p, .music-place > span { transition: transform var(--m-d-md) var(--m-ease-out), color var(--m-d-sm) ease; }
+
+/* ---------- 13 · Contacto y pie ----------------------------------------- */
+
+.email-link {
+  border-bottom-color: transparent;
+  padding-bottom: 2px;
+  background-image:
+    linear-gradient(var(--accent), var(--accent)),
+    linear-gradient(var(--ink), var(--ink));
+  background-repeat: no-repeat;
+  background-position: 0 100%, 0 100%;
+  background-size: 0% 1px, 100% 1px;
+  transition: background-size 560ms var(--m-ease-out), color var(--m-d-sm) ease;
+}
+.contact-meta a:not(.contact-arrow) {
+  position: relative;
+  transition: color var(--m-d-sm) ease;
+}
+.contact-meta a:not(.contact-arrow)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  transition: transform var(--m-d-md) var(--m-ease-out);
+}
+.contact-arrow {
+  transition: transform var(--m-d-md) var(--m-ease-out),
+    background-color var(--m-d-md) ease, color var(--m-d-md) ease,
+    border-color var(--m-d-md) ease;
+}
+.contact-arrow svg { transition: transform var(--m-d-md) var(--m-ease-out); }
+.footer a { transition: color var(--m-d-sm) ease, letter-spacing var(--m-d-md) var(--m-ease-out); }
+
+/* ---------- 14 · Microinteracciones con puntero fino -------------------- */
+
+@media (hover: hover) and (pointer: fine) {
+  .interests span:hover { color: var(--accent); transform: translateY(-2px); }
+  .topnav a:not(.nav-contact):hover::after { transform: scaleX(1); transform-origin: 0 50%; }
+  .topnav .nav-contact:hover { transform: translateY(-1px); box-shadow: 0 8px 20px -12px rgba(210, 83, 36, .9); }
+  .monogram:hover { color: var(--accent); letter-spacing: -.02em; }
+  .monogram:hover span { transform: translateY(-2px); }
+  .button:hover { transform: translateY(-1px); box-shadow: 0 12px 26px -20px rgba(33, 26, 22, .9); }
+  .button:hover span { transform: translateX(4px); }
+  .button-accent:hover::after { left: 130%; }
+  .hero-portrait:hover .hero-photo { filter: saturate(1.06); }
+  .profile-row:hover { background: rgba(210, 83, 36, .035); }
+  .profile-row:hover::before { transform: scaleY(1); }
+  .profile-row:hover dt { color: var(--accent); }
+  .profile-row:hover dd { transform: translateX(5px); }
+  .intro-photos figure:hover figcaption { color: var(--accent); }
+  /* El zoom de las fotos de sección ya vive en globals.css; acá solo se
+     ajusta el tiempo con la transición larga de arriba. */
+  .intro-photos figure:hover .photo-placeholder > img,
+  .gallery-item:hover .photo-placeholder > img { transform: scale(1.028); }
+  .project-card:hover { transform: translateY(-4px); box-shadow: 0 26px 50px -34px rgba(33, 26, 22, .55); }
+  .project-card:hover::before { transform: scaleY(1); }
+  .project-card:hover::after { opacity: 1; }
+  .project-card:hover .project-number { transform: translateY(-2px); color: var(--accent); }
+  .project-card:hover h3 { transform: translateX(2px); }
+  .project-card:nth-child(1):hover .project-card-top svg { transform: rotate(90deg) scale(1.04); }
+  .project-card:nth-child(2):hover .project-card-top svg path { transform: rotate(210deg); }
+  .project-card:nth-child(3):hover .project-quote { transform: translateY(-6px) scale(1.06); }
+  .project-card:nth-child(4):hover .project-card-top svg { transform: translateY(-2px) scale(1.05); }
+  .project-card:hover .tag-list li {
+    transform: translateY(-2px);
+    border-color: rgba(210, 83, 36, .42);
+    color: #a2441e;
+    background: rgba(255, 255, 255, .5);
+  }
+  .project-card:hover .tag-list li:nth-child(2) { transition-delay: 40ms; }
+  .project-card:hover .tag-list li:nth-child(3) { transition-delay: 80ms; }
+  .project-card:hover .tag-list li:nth-child(4) { transition-delay: 120ms; }
+  .music-place:hover { background: rgba(255, 255, 255, .025); }
+  .music-place:hover::before { transform: scaleY(1); }
+  .music-place:hover h3, .music-place:hover p { transform: translateX(8px); }
+  .music-place:hover p { color: #c9bab0; }
+  .music-place:hover > span { transform: translateX(-2px); color: #e08a63; }
+  .music-photo:hover .music-photo-image { transform: scale(1.035); }
+  .gallery-item:hover figcaption { color: #6d6259; }
+  .gallery-item:hover figcaption span { color: var(--accent); }
+  .email-link:hover {
+    color: var(--accent);
+    background-size: 100% 1px, 100% 1px;
+  }
+  .contact-meta a:not(.contact-arrow):hover { color: var(--accent); }
+  .contact-meta a:not(.contact-arrow):hover::after { transform: scaleX(1); transform-origin: 0 50%; }
+  .contact-meta:hover .contact-arrow {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fffaf4;
+    transform: scale(1.04);
+  }
+  .contact-arrow:hover svg { transform: rotate(45deg); }
+  .footer a:hover { color: var(--accent); letter-spacing: .2em; }
+}
+
+/* ---------- 15 · Ajustes finos ------------------------------------------ */
+
+@media (max-width: 680px) {
+  :root { --kick-track: .2em; }
+  .hero h1 { animation-duration: 820ms; }
+  .hero-portrait { animation-duration: 900ms; }
+  .profile-row::before, .music-place::before { left: -8px; }
+  .project-card:hover { transform: none; }
+}
+
+/* ---------- 16 · Movimiento reducido ------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  .tenenbaum-page *,
+  .tenenbaum-page *::before,
+  .tenenbaum-page *::after { animation: none !important; }
+  .scroll-progress { display: none; }
+  .hero-portrait-wrap, .gallery-column { transform: none !important; }
+  .photo-placeholder > img { transition: none !important; }
+  html.motion :where([data-reveal]) {
+    --rv-y: 0px;
+    --rv-s: 1;
+    opacity: 1;
+    transform: none;
+  }
+  html.motion :where([data-reveal="mask"]) { -webkit-mask-image: none; mask-image: none; }
+  html.motion :where([data-reveal="photo"] .photo-placeholder,
+                      [data-reveal="photo"].photo-placeholder > img) { clip-path: none; }
+  html.motion :where([data-reveal="kicker"]) { letter-spacing: var(--kick-track); }
+}
