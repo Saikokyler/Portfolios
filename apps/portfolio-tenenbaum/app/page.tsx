@@ -138,7 +138,6 @@ export default function Home() {
       <div className="page-shell">
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <p className="eyebrow">Portfolio · 2025</p>
             <h1 id="hero-title">Matías<br /><em>Tenenbaum</em></h1>
             <p className="hero-role">Diseño UX/UI, Frontend, Música y Ciencia</p>
             <p className="hero-intro">

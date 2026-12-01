@@ -70,7 +70,6 @@ a:focus-visible {
 
 /* ---------- 04 · Entrada del hero --------------------------------------- */
 
-.hero .eyebrow { animation: m-fade-up 720ms var(--m-ease-out) 80ms backwards; }
 .hero h1 { animation: m-wipe-up 980ms var(--m-ease-out) 150ms backwards; }
 .hero h1 em { display: inline-block; animation: m-fade-up 860ms var(--m-ease-out) 420ms backwards; }
 .hero-role { animation: m-fade-up 820ms var(--m-ease-out) 520ms backwards; }
